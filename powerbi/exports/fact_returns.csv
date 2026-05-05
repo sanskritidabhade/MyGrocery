@@ -1,0 +1,7 @@
+return_key,order_id,customer_key,date_key,region_key,order_status
+1,dc18a044b56ed174037ca164cdf2e921,83757.0,6,26,unavailable
+2,4dd47e84e6b8ff4a63d0b8425e6d788e,29641.0,7,19,unavailable
+3,3c3ca08854ca922fe8e9cedfd6841c8a,22841.0,9,26,unavailable
+4,54bb06e1ca86bd99ee2a8d6288bf4ede,32185.0,7,26,unavailable
+5,1a47da1d66c70489c8e35fe2b5433ab7,9987.0,8,23,unavailable
+6,2fd1c83dd4714cf3cf796fffb6c8de62,18065.0,6,11,unavailable
