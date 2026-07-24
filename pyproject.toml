@@ -1,0 +1,34 @@
+[project]
+name = "smartcart"
+version = "0.1.0"
+description = "Anticipate low groceries, find the best city-wide deals, and compile a weekly list with the fewest stops."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ARG", "SIM"]
+# B008: FastAPI's `Depends(...)` in argument defaults is the intended idiom.
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Pytest fixtures are often requested only for their side effects (e.g. seeding
+# the database), which ruff cannot distinguish from genuinely unused arguments.
+"tests/*" = ["ARG001"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+ignore_missing_imports = true
+plugins = []

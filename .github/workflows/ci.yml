@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  quality:
+    name: Lint, type-check & test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Ruff (lint)
+        run: ruff check .
+
+      - name: Ruff (format check)
+        run: ruff format --check .
+
+      - name: Mypy (type check)
+        run: mypy app
+
+      - name: Pytest
+        run: pytest
+
+  docker:
+    name: Build container image
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t smartcart:ci .
+      - name: Smoke test the image
+        run: |
+          docker run -d --name smartcart -p 8000:8000 smartcart:ci
+          for i in $(seq 1 15); do
+            if curl -sf http://localhost:8000/health; then echo "healthy"; exit 0; fi
+            sleep 2
+          done
+          echo "service did not become healthy"; docker logs smartcart; exit 1
